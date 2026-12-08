@@ -80,6 +80,11 @@ android {
         abortOnError true
         checkReleaseBuilds true
     }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 dependencies {
