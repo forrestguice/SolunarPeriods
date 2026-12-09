@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
 import androidx.annotation.NonNull;
@@ -31,6 +32,11 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.PopupMenu;
+import androidx.core.graphics.Insets;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
@@ -122,8 +128,10 @@ public class MainActivity extends AppCompatActivity
             AppThemeInfo.setTheme(this, suntimesInfo);
         }
         super.onCreate(savedInstanceState);
-
+        initEdgeToEdge();
         setContentView(R.layout.activity_main);
+        edgeToEdgeInsets();
+
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -187,6 +195,36 @@ public class MainActivity extends AppCompatActivity
                 cardView.scrollToPosition(SolunarCardAdapter.TODAY_POSITION);
             }
             restoreDialogs();
+        }
+    }
+
+    protected void initEdgeToEdge() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        }
+    }
+    protected void edgeToEdgeInsets()
+    {
+        if (Build.VERSION.SDK_INT >= 29)
+        {
+            View root = findViewById(R.id.layout_root);
+            View toolbar = findViewById(R.id.layout_toolbar);
+            View bottomBar = findViewById(R.id.layout_bottomBar);
+            View bottomSheet = findViewById(R.id.app_bottomsheet);
+
+            ViewCompat.setOnApplyWindowInsetsListener(root, new OnApplyWindowInsetsListener()
+            {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat windowInsets)
+                {
+                    Insets i = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    toolbar.setPadding(0, i.top, 0, 0);
+                    bottomBar.setPadding(0, 0, 0, i.bottom);
+                    bottomSheet.setPadding(0, 0, 0, i.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
     }
 
