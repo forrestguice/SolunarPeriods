@@ -2,8 +2,12 @@
 
     <style name="AppTheme" parent="SolunarAppTheme.System1" />
 
+    <style name="SolunarAppTheme.Base.System" parent="SuntimesAddonTheme.System" />
+    <style name="SolunarAppTheme.Base.Dark" parent="SuntimesAddonTheme.Dark" />
+    <style name="SolunarAppTheme.Base.Light" parent="SuntimesAddonTheme.Light" />
+
     <!-- System theme -->
-    <style name="SolunarAppTheme.System" parent="SuntimesAddonTheme.System">
+    <style name="SolunarAppTheme.System" parent="SolunarAppTheme.Base.System">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
@@ -144,7 +148,7 @@
     </style>
 
     <!-- Light theme -->
-    <style name="SolunarAppTheme.Light" parent="SuntimesAddonTheme.Light">
+    <style name="SolunarAppTheme.Light" parent="SolunarAppTheme.Base.Light">
         <item name="colorPrimary">@color/colorPrimary_light</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_light</item>
         <item name="colorAccent">@color/colorAccent_light</item>
@@ -284,7 +288,7 @@
     </style>
 
     <!-- Dark theme -->
-    <style name="SolunarAppTheme.Dark" parent="SuntimesAddonTheme.Dark">
+    <style name="SolunarAppTheme.Dark" parent="SolunarAppTheme.Base.Dark">
         <item name="colorPrimary">@color/colorPrimary_dark</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_dark</item>
         <item name="colorAccent">@color/colorAccent_dark</item>
@@ -362,7 +366,7 @@
     </style>
 
     <!-- Dark theme (contrast) -->
-    <style name="SolunarAppTheme.Dark1" parent="SuntimesAddonTheme.Dark">
+    <style name="SolunarAppTheme.Dark1" parent="SolunarAppTheme.Dark">
         <item name="colorPrimary">@color/colorPrimary_contrast_dark</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_contrast_dark</item>
         <item name="colorAccent">@color/colorAccent_contrast_dark</item>
