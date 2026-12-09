@@ -14,8 +14,8 @@ android {
         applicationId "com.forrestguice.suntimes.solunar"
         minSdkVersion 14
         //noinspection OldTargetApi
-        targetSdkVersion 34
-        compileSdk 34
+        targetSdkVersion 35
+        compileSdk 35
 
         versionCode 4
         versionName "0.2.2"
@@ -38,7 +38,7 @@ android {
         buildConfigField "String", "SUNTIMES_APPLICATION_ID", "\"$suntimesApplicationId\""
 
         missingDimensionStrategy 'version', 'androidx'
-        missingDimensionStrategy 'api', 'api34'
+        missingDimensionStrategy 'api', 'api35'
     }
 
     buildTypes {
