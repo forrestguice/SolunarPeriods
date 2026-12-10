@@ -2,8 +2,12 @@
 
     <style name="AppTheme" parent="SolunarAppTheme.System1" />
 
+    <style name="SolunarAppTheme.Base.System" parent="SuntimesAddonTheme.System" />
+    <style name="SolunarAppTheme.Base.Dark" parent="SuntimesAddonTheme.Dark" />
+    <style name="SolunarAppTheme.Base.Light" parent="SuntimesAddonTheme.Light" />
+
     <!-- System theme -->
-    <style name="SolunarAppTheme.System" parent="SuntimesAddonTheme.System">
+    <style name="SolunarAppTheme.System" parent="SolunarAppTheme.Base.System">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
@@ -29,6 +33,8 @@
         <item name="cardViewStyle">@style/SolunarCardView.ref</item>
         <item name="toolbarTheme">@style/SolunarToolbarTheme</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetTheme</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
@@ -142,7 +148,7 @@
     </style>
 
     <!-- Light theme -->
-    <style name="SolunarAppTheme.Light" parent="SuntimesAddonTheme.Light">
+    <style name="SolunarAppTheme.Light" parent="SolunarAppTheme.Base.Light">
         <item name="colorPrimary">@color/colorPrimary_light</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_light</item>
         <item name="colorAccent">@color/colorAccent_light</item>
@@ -168,6 +174,8 @@
         <item name="cardViewStyle">@style/SolunarCardView.Light</item>
         <item name="toolbarTheme">@style/ThemeOverlay.AppCompat.ActionBar</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetTheme</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
@@ -280,7 +288,7 @@
     </style>
 
     <!-- Dark theme -->
-    <style name="SolunarAppTheme.Dark" parent="SuntimesAddonTheme.Dark">
+    <style name="SolunarAppTheme.Dark" parent="SolunarAppTheme.Base.Dark">
         <item name="colorPrimary">@color/colorPrimary_dark</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_dark</item>
         <item name="colorAccent">@color/colorAccent_dark</item>
@@ -291,6 +299,8 @@
         <item name="colorTime">@color/colorTime_dark</item>
         <item name="colorValue">@color/colorValue_dark</item>
         <item name="colorBottomSheet">@color/colorSheet_dark</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="icBack">@drawable/ic_action_back</item>
         <item name="icShare">@drawable/ic_action_share</item>
@@ -356,7 +366,7 @@
     </style>
 
     <!-- Dark theme (contrast) -->
-    <style name="SolunarAppTheme.Dark1" parent="SuntimesAddonTheme.Dark">
+    <style name="SolunarAppTheme.Dark1" parent="SolunarAppTheme.Dark">
         <item name="colorPrimary">@color/colorPrimary_contrast_dark</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark_contrast_dark</item>
         <item name="colorAccent">@color/colorAccent_contrast_dark</item>
@@ -524,6 +534,14 @@
     </style>
     <style name="BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
         <item name="android:background">?attr/colorSurface</item>
+    </style>
+
+
+    <style name="BottomBar">
+        <item name="android:background">?attr/bottomBarBackground</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom|end</item>
     </style>
 
 </resources>
