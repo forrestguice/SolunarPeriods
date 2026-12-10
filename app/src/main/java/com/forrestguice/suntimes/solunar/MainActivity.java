@@ -79,6 +79,7 @@ public class MainActivity extends AppCompatActivity
     private SuntimesInfo suntimesInfo = null;
     private AppThemes themes;
 
+    private Toolbar toolbar;
     private FloatingActionButton fab;
     private RecyclerView cardView;
     private SolunarCardAdapter cardAdapter;
@@ -133,7 +134,7 @@ public class MainActivity extends AppCompatActivity
         setContentView(R.layout.activity_main);
         edgeToEdgeInsets();
 
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
         ActionBar actionBar = getSupportActionBar();
@@ -193,7 +194,7 @@ public class MainActivity extends AppCompatActivity
             {
                 initData();
                 updateViews();
-                cardView.scrollToPosition(SolunarCardAdapter.TODAY_POSITION);
+                scrollToPosition(SolunarCardAdapter.TODAY_POSITION, false);
             }
             restoreDialogs();
         }
@@ -219,7 +220,7 @@ public class MainActivity extends AppCompatActivity
                 @Override
                 public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat windowInsets)
                 {
-                    Insets i = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    Insets i = systemInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
                     toolbar.setPadding(0, i.top, 0, 0);
                     bottomBar.setPadding(0, 0, 0, i.bottom);
                     bottomSheet.setPadding(0, 0, 0, i.bottom);
@@ -231,6 +232,8 @@ public class MainActivity extends AppCompatActivity
             setAlpha(bottomBar, getAlphaValue(this, R.integer.bottombar_alpha));
         }
     }
+    @Nullable
+    protected Insets systemInsets = null;
 
     /**
      * @param view view
@@ -301,10 +304,15 @@ public class MainActivity extends AppCompatActivity
     }
     public void scrollToPosition(int position, boolean skipAnimation)
     {
-        int current = cardLayout.findFirstVisibleItemPosition() + ((cardLayout.findLastVisibleItemPosition() - cardLayout.findFirstVisibleItemPosition()) / 2);
+        int offset = toolbar.getHeight();
+        if (systemInsets != null) {
+            offset += systemInsets.top;
+        }
+        cardLayout.scrollToPositionWithOffset(position, offset);
 
+        //int current = cardLayout.findFirstVisibleItemPosition() + ((cardLayout.findLastVisibleItemPosition() - cardLayout.findFirstVisibleItemPosition()) / 2);
         //if (skipAnimation) {
-            cardView.scrollToPosition(position);
+            //cardView.scrollToPosition(position);
 
         //} else if (Math.abs(position - current) >= SMOOTHSCROLL_ITEMLIMIT) {
         //    cardView.scrollToPosition(position < current ? position + SMOOTHSCROLL_ITEMLIMIT : position - SMOOTHSCROLL_ITEMLIMIT);
