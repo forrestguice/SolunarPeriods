@@ -33,8 +33,8 @@
         <item name="cardViewStyle">@style/SolunarCardView.ref</item>
         <item name="toolbarTheme">@style/SolunarToolbarTheme</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetTheme</item>
-        <item name="topBarBackground">@color/topbar</item>
-        <item name="bottomBarBackground">@color/bottombar</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
@@ -174,8 +174,8 @@
         <item name="cardViewStyle">@style/SolunarCardView.Light</item>
         <item name="toolbarTheme">@style/ThemeOverlay.AppCompat.ActionBar</item>
         <item name="bottomSheetDialogTheme">@style/BottomSheetTheme</item>
-        <item name="topBarBackground">@color/topbar</item>
-        <item name="bottomBarBackground">@color/bottombar</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
@@ -299,8 +299,8 @@
         <item name="colorTime">@color/colorTime_dark</item>
         <item name="colorValue">@color/colorValue_dark</item>
         <item name="colorBottomSheet">@color/colorSheet_dark</item>
-        <item name="topBarBackground">@color/topbar</item>
-        <item name="bottomBarBackground">@color/bottombar</item>
+        <item name="topBarBackground">?attr/colorPrimary</item>
+        <item name="bottomBarBackground">?attr/colorPrimary</item>
 
         <item name="icBack">@drawable/ic_action_back</item>
         <item name="icShare">@drawable/ic_action_share</item>
@@ -534,6 +534,15 @@
     </style>
     <style name="BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
         <item name="android:background">?attr/colorSurface</item>
+    </style>
+
+
+    <style name="BottomBar">
+        <item name="android:background">?attr/bottomBarBackground</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom|end</item>
+        <item name="android:elevation">5dp</item>
     </style>
 
 </resources>

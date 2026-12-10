@@ -61,10 +61,8 @@
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
-    <LinearLayout android:id="@+id/layout_bottomBar" android:background="?attr/bottomBarBackground"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:gravity="end" android:elevation="5dp"
-        android:layout_gravity="bottom">
+    <LinearLayout android:id="@+id/layout_bottomBar" style="@style/BottomBar"
+        android:orientation="vertical" android:gravity="end" android:elevation="5dp">
 
         <View android:background="?attr/colorControlHighlight"
             android:layout_width="match_parent" android:layout_height="1dp" />

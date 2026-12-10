@@ -20,4 +20,7 @@
     <dimen name="normal_bottombar_size">34sp</dimen>
     <dimen name="large_bottombar_size">36sp</dimen>
     <dimen name="xlarge_bottombar_size">38sp</dimen>
+
+    <integer name="topbar_alpha">245</integer>
+    <integer name="bottombar_alpha">240</integer>
 </resources>

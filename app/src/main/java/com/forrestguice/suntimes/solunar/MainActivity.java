@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
@@ -225,7 +226,28 @@ public class MainActivity extends AppCompatActivity
                     return WindowInsetsCompat.CONSUMED;
                 }
             });
+
+            setAlpha(toolbar, getAlphaValue(this, R.integer.topbar_alpha));
+            setAlpha(bottomBar, getAlphaValue(this, R.integer.bottombar_alpha));
         }
+    }
+
+    /**
+     * @param view view
+     * @param alpha [0,255]
+     */
+    protected void setAlpha(View view, int alpha)
+    {
+        if (view != null) {
+            Drawable background = view.getBackground();
+            if (background != null) {
+                background.setAlpha(alpha);
+            }
+        }
+    }
+
+    protected int getAlphaValue(Context context, int integerResID) {
+        return context.getResources().getInteger(integerResID);
     }
 
     private final RecyclerView.ItemDecoration cardDecoration = new RecyclerView.ItemDecoration()
