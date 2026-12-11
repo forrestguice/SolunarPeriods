@@ -28,6 +28,9 @@ import com.forrestguice.suntimes.calendar.TemplatePatterns;
  */
 public enum SolunarTemplatePatterns
 {
+    pattern_type("%type"),        // period type: "Major", "Minor"
+    pattern_rating("%rating"),    // rating text; 1:average, 2:good, 3:better, 4:best
+    pattern_stars("%stars"),      // rating number; [1, 4]
     pattern_note("%note");
 
     private final String pattern;
