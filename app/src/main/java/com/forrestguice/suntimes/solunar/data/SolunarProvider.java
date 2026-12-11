@@ -27,11 +27,13 @@ import android.content.Context;
 import android.content.UriMatcher;
 import android.database.Cursor;
 import android.database.MatrixCursor;
+import android.graphics.Color;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import android.util.Log;
 
+import com.forrestguice.suntimes.ContextCompat;
 import com.forrestguice.suntimes.alarm.AlarmHelper;
 import com.forrestguice.suntimes.calendar.CalendarEventTemplateContract;
 import com.forrestguice.suntimes.calendar.CalendarHelper;
@@ -56,6 +58,7 @@ import static com.forrestguice.suntimes.calendar.CalendarHelper.QUERY_CALENDAR_T
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.AUTHORITY;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_CALENDAR_NAME;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_CALENDAR_SUMMARY;
+import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_CALENDAR_COLOR;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_CALENDAR_TITLE;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_ALTITUDE;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_CONFIG_APP_VERSION;
@@ -368,6 +371,10 @@ public class SolunarProvider extends ContentProvider
                         row[i] = context.getString(R.string.calendar_solunar_summary);
                         break;
 
+                    case COLUMN_CALENDAR_COLOR:
+                        row[i] = DEF_CALENDAR_COLOR;
+                        break;
+
                     case COLUMN_TEMPLATE_TITLE:
                         row[i] = DEF_TEMPLATE_TITLE;
                         break;
@@ -421,6 +428,7 @@ public class SolunarProvider extends ContentProvider
     public static final String DEF_TEMPLATE_DESCRIPTION = "%M";    // TODO
     public static final String DEF_TEMPLATE_LOCATION = "%loc";
     public static final boolean[] DEF_TEMPLATE_FLAGS = new boolean[] { true, true };
+    private int DEF_CALENDAR_COLOR = Color.DKGRAY;
 
     private void initResources(Context context)
     {
@@ -464,6 +472,8 @@ public class SolunarProvider extends ContentProvider
         template_location = ((template_values[2] != null) ? template_values[2] : DEF_TEMPLATE_LOCATION);
         templateStrings = new String[] { majorTitle, minorTitle };
         templateFlagLabels = new String[] { majorTitle, minorTitle };
+
+        DEF_CALENDAR_COLOR = ContextCompat.getColor(context, R.color.calendar_color);
     }
 
     public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
@@ -551,6 +561,7 @@ public class SolunarProvider extends ContentProvider
         ContentValues values = TemplatePatterns.createContentValues(null, context.getString(R.string.calendar_solunar_displayName));
         values = TemplatePatterns.createContentValues(values, location);
         values.put(TemplatePatterns.pattern_summary.getPattern(), context.getString(R.string.calendar_solunar_summary));
+        values.put(TemplatePatterns.pattern_color.getPattern(), DEF_CALENDAR_COLOR);    // TODO: color from SuntimesCalendars
 
         String locationDisplay = TemplatePatterns.replaceSubstitutions(template[2], values);
 
