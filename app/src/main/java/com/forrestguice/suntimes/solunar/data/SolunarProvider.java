@@ -36,6 +36,7 @@ import com.forrestguice.suntimes.alarm.AlarmHelper;
 import com.forrestguice.suntimes.calendar.CalendarEventTemplateContract;
 import com.forrestguice.suntimes.calendar.CalendarHelper;
 import com.forrestguice.suntimes.addon.SuntimesInfo;
+import com.forrestguice.suntimes.calendar.TemplatePatterns;
 import com.forrestguice.suntimes.solunar.AppSettings;
 import com.forrestguice.suntimes.solunar.BuildConfig;
 import com.forrestguice.suntimes.solunar.ExceptionHandler;
@@ -413,7 +414,7 @@ public class SolunarProvider extends ContentProvider
     private String[] ratingLabels;
     private int[] ratingBrackets;
     private boolean is24 = false;
-    private String location = "";
+    private String[] location = null;
 
     private String template_title = null, template_desc = null, template_location = null;
     public static final String DEF_TEMPLATE_TITLE = "%M";
@@ -425,7 +426,7 @@ public class SolunarProvider extends ContentProvider
     {
         SuntimesInfo config = SuntimesInfo.queryInfo(context);
         is24 = config.getOptions(context).time_is24;
-        location = config.location[0];
+        location = config.location;
 
         moonPhaseDisplay = new HashMap<>();
         moonPhaseDisplay.put("NEW", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_new));
@@ -508,11 +509,13 @@ public class SolunarProvider extends ContentProvider
             ContentResolver resolver = context.getContentResolver();
             if (resolver != null)
             {
+                String[] template = CalendarHelper.queryCalendarTemplate(context, CALENDAR_NAME);    // [0:title, 1:desc, 2:location]
                 String[] strings = CalendarHelper.queryCalendarTemplateStrings(context, CALENDAR_NAME);
                 boolean[] flags = CalendarHelper.queryCalendarTemplateFlags(context, CALENDAR_NAME);
+
                 CalendarHelper.addEventValuesToCursor(cursor,
                         readCursor(queryCursor(resolver, new long[] {range[0], range[1]}),
-                                flags, strings));
+                                template, flags, strings));
             } else {
                 Log.e(getClass().getSimpleName(),"Unable to getContentResolver!");
             }
@@ -530,7 +533,7 @@ public class SolunarProvider extends ContentProvider
         return cursor;
     }
 
-    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable boolean[] templateFlags, @Nullable String[] templateStrings)
+    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable String[] template, @Nullable boolean[] templateFlags, @Nullable String[] templateStrings)
     {
         Context context = getContext();
         if (cursor == null || context == null) {
@@ -538,9 +541,18 @@ public class SolunarProvider extends ContentProvider
         }
         cursor.moveToFirst();
 
+        if (template == null) {
+            template = new String[] { DEF_TEMPLATE_TITLE, DEF_TEMPLATE_DESCRIPTION, DEF_TEMPLATE_LOCATION };
+        }
         if (templateFlags == null) {
             templateFlags = DEF_TEMPLATE_FLAGS;
         }
+
+        ContentValues values = TemplatePatterns.createContentValues(null, context.getString(R.string.calendar_solunar_displayName));
+        values = TemplatePatterns.createContentValues(values, location);
+        values.put(TemplatePatterns.pattern_summary.getPattern(), context.getString(R.string.calendar_solunar_summary));
+
+        String locationDisplay = TemplatePatterns.replaceSubstitutions(template[2], values);
 
         int[] i_riseset = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_SUNRISE), cursor.getColumnIndex(COLUMN_SOLUNAR_SUNSET) };
         int[] i_minor = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONRISE), cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET) };
@@ -566,36 +578,44 @@ public class SolunarProvider extends ContentProvider
             String phase = cursor.getString(i_moonPhase);
             String phaseDisplay = moonPhaseDisplay.get(phase);
 
-            String[] majorTitles1 = new String[majorTitles.length];
-            String[] majorDisplay = new String[majorDesc.length];
-
-            String[] minorTitles1 = new String[minorTitles.length];
-            String[] minorDisplay = new String[minorDesc.length];
-
-
             CharSequence[] riseset = new CharSequence[] { "",
                     DisplayStrings.formatTime(context, cursor.getLong(i_riseset[0]), TimeZone.getDefault(), is24),
                     DisplayStrings.formatTime(context, cursor.getLong(i_riseset[1]), TimeZone.getDefault(), is24) };
 
-            for (int i=0; i<2; i++)
+            if (templateFlags[1])    // minor periods
             {
-                int minor_overlap = cursor.getInt(i_minor_overlap[i]);
+                String[] titles = new String[minorTitles.length];
+                String[] desc = new String[minorDesc.length];
 
-                String minorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[1] : minorTitles[i]);
-                minorTitles1[i] = String.format(titlePattern, minorTitle, overlapDisplay1[minor_overlap]);
-                minorDisplay[i] = String.format(minorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
+                for (int i=0; i<2; i++)
+                {
+                    int minor_overlap = cursor.getInt(i_minor_overlap[i]);
+                    String title = ((templateStrings != null && i < templateStrings.length) ? templateStrings[1] : minorTitles[i]);
+                    String titleDisplay = String.format(titlePattern, title, overlapDisplay1[minor_overlap]);
+                    values.put(TemplatePatterns.pattern_event.getPattern(), titleDisplay);
 
-                String majorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[0] : majorTitles[i]);
-                int major_overlap = cursor.getInt(i_major_overlap[i]);
-                majorTitles1[i] = String.format(titlePattern, majorTitle, overlapDisplay1[major_overlap]);
-                majorDisplay[i] = String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
+                    titles[i] = TemplatePatterns.replaceSubstitutions(template[0], values);
+                    desc[i] = String.format(minorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
+                }
+                addPeriods(eventValues, cursor, i_minor, titles, desc, locationDisplay, minor_period_length);
             }
 
-            if (templateFlags[1]) {
-                addPeriods(eventValues, cursor, i_minor, minorTitles1, minorDisplay, minor_period_length);
-            }
-            if (templateFlags[0]) {
-                addPeriods(eventValues, cursor, i_major, majorTitles1, majorDisplay, major_period_length);
+            if (templateFlags[0])    // major periods
+            {
+                String[] titles = new String[majorTitles.length];
+                String[] desc = new String[majorDesc.length];
+
+                for (int i=0; i<2; i++)
+                {
+                    int major_overlap = cursor.getInt(i_major_overlap[i]);
+                    String title = ((templateStrings != null && i < templateStrings.length) ? templateStrings[0] : majorTitles[i]);
+                    String titleDisplay = String.format(titlePattern, title, overlapDisplay1[major_overlap]);
+                    values.put(TemplatePatterns.pattern_event.getPattern(), titleDisplay);
+
+                    titles[i] = TemplatePatterns.replaceSubstitutions(template[0], values);
+                    desc[i] = String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
+                }
+                addPeriods(eventValues, cursor, i_major, titles, desc, locationDisplay, major_period_length);
             }
             cursor.moveToNext();
         }
@@ -603,7 +623,7 @@ public class SolunarProvider extends ContentProvider
         return eventValues;
     }
 
-    private void addPeriods(@NonNull ArrayList<ContentValues> eventValues, @NonNull Cursor cursor, int[] index, String[] titles, String[] desc, long periodLength )
+    private void addPeriods(@NonNull ArrayList<ContentValues> eventValues, @NonNull Cursor cursor, int[] index, String[] titles, String[] desc, String location, long periodLength )
     {
         for (int j=0; j<index.length; j++)
         {
@@ -614,7 +634,7 @@ public class SolunarProvider extends ContentProvider
                 Calendar eventEnd = Calendar.getInstance();
                 eventStart.setTimeInMillis(cursor.getLong(i));
                 eventEnd.setTimeInMillis(eventStart.getTimeInMillis() + periodLength);
-                eventValues.add(CalendarHelper.createEventValues(titles[j], desc[j], null, eventStart, eventEnd));
+                eventValues.add(CalendarHelper.createEventValues(titles[j], desc[j], location, eventStart, eventEnd));
             }
         }
     }
