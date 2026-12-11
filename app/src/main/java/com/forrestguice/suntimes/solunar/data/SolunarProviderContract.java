@@ -67,6 +67,7 @@ public interface SolunarProviderContract
 
     String COLUMN_SOLUNAR_DATE = "date";                        // long (timestamp)
     String COLUMN_SOLUNAR_RATING = "rating";                    // double [0,1] percent
+    String COLUMN_SOLUNAR_RATING_REASONS = "rating_reasons";    // String (| delimited array of localized display strings)
     String COLUMN_SOLUNAR_MOON_ILLUMINATION = "moonpos_illum";  // double [0,1]
     String COLUMN_SOLUNAR_MOON_PHASE = "moonphase";             // String (localized display string)
 
@@ -94,7 +95,7 @@ public interface SolunarProviderContract
 
     String QUERY_SOLUNAR = "solunar";
     String[] QUERY_SOLUNAR_PROJECTION = new String[] {
-            COLUMN_SOLUNAR_DATE, COLUMN_SOLUNAR_RATING,
+            COLUMN_SOLUNAR_DATE, COLUMN_SOLUNAR_RATING, COLUMN_SOLUNAR_RATING_REASONS,
             COLUMN_SOLUNAR_SUNRISE, COLUMN_SOLUNAR_SUNSET,
             COLUMN_SOLUNAR_MOON_ILLUMINATION, COLUMN_SOLUNAR_MOON_PHASE,
             COLUMN_SOLUNAR_PERIOD_MOONRISE, COLUMN_SOLUNAR_PERIOD_MOONRISE_OVERLAP,

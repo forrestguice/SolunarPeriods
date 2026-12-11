@@ -82,6 +82,7 @@ import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COL
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET_OVERLAP;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_RATING;
+import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_RATING_REASONS;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_SUNRISE;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_SUNSET;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_SOLUNAR_TIMEZONE;
@@ -329,6 +330,10 @@ public class SolunarProvider extends ContentProvider
                             row[i] = data.getRating().getDayRating();
                             break;
 
+                        case COLUMN_SOLUNAR_RATING_REASONS:
+                            row[i] = toString(data.getRating().getReasons(), "|");
+                            break;
+
                         case COLUMN_SOLUNAR_DATE:
                             row[i] = day.getTimeInMillis();
                             break;
@@ -563,8 +568,6 @@ public class SolunarProvider extends ContentProvider
         values.put(TemplatePatterns.pattern_summary.getPattern(), context.getString(R.string.calendar_solunar_summary));
         values.put(TemplatePatterns.pattern_color.getPattern(), DEF_CALENDAR_COLOR);    // TODO: color from SuntimesCalendars
 
-        String locationDisplay = TemplatePatterns.replaceSubstitutions(template[2], values);
-
         int[] i_riseset = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_SUNRISE), cursor.getColumnIndex(COLUMN_SOLUNAR_SUNSET) };
         int[] i_minor = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONRISE), cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET) };
         int[] i_minor_overlap = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONRISE_OVERLAP), cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET_OVERLAP) };
@@ -575,6 +578,7 @@ public class SolunarProvider extends ContentProvider
         int i_minor_length = cursor.getColumnIndexOrThrow(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MINOR_LENGTH);
         int i_major_length = cursor.getColumnIndexOrThrow(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MAJOR_LENGTH);
         int i_dayRating = cursor.getColumnIndexOrThrow(SolunarProviderContract.COLUMN_SOLUNAR_RATING);
+        int i_reasons = cursor.getColumnIndexOrThrow(COLUMN_SOLUNAR_RATING_REASONS);
         int i_moonPhase = cursor.getColumnIndexOrThrow(SolunarProviderContract.COLUMN_SOLUNAR_MOON_PHASE);
 
         long minor_period_length = cursor.getLong(i_minor_length);
@@ -589,6 +593,9 @@ public class SolunarProvider extends ContentProvider
         {
             double dayRating = cursor.getDouble(i_dayRating);
             String dayRatingDisplay = DisplayStrings.formatRating(dayRating, ratingBrackets, ratingLabels1);
+            String[] explanation = cursor.getString(i_reasons).split("\\|");
+            String explanationDisplay = DisplayStrings.formatRatingExplanation(context, explanation);
+            values.put(SolunarTemplatePatterns.pattern_note.getPattern(), explanationDisplay);
 
             String phase = cursor.getString(i_moonPhase);
             String phaseDisplay = moonPhaseDisplay.get(phase);
@@ -609,9 +616,10 @@ public class SolunarProvider extends ContentProvider
                     String titleDisplay = String.format(titlePattern, title, overlapDisplay1[minor_overlap]);
                     values.put(TemplatePatterns.pattern_event.getPattern(), titleDisplay);
 
-                    titles[i] = TemplatePatterns.replaceSubstitutions(template[0], values);
+                    titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
                     desc[i] = String.format(minorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
                 }
+                String locationDisplay = SolunarTemplatePatterns.replaceSubstitutions(template[2], values);
                 addPeriods(eventValues, cursor, i_minor, titles, desc, locationDisplay, minor_period_length);
             }
 
@@ -627,9 +635,10 @@ public class SolunarProvider extends ContentProvider
                     String titleDisplay = String.format(titlePattern, title, overlapDisplay1[major_overlap]);
                     values.put(TemplatePatterns.pattern_event.getPattern(), titleDisplay);
 
-                    titles[i] = TemplatePatterns.replaceSubstitutions(template[0], values);
+                    titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
                     desc[i] = String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
                 }
+                String locationDisplay = SolunarTemplatePatterns.replaceSubstitutions(template[2], values);
                 addPeriods(eventValues, cursor, i_major, titles, desc, locationDisplay, major_period_length);
             }
             cursor.moveToNext();
@@ -721,4 +730,15 @@ public class SolunarProvider extends ContentProvider
         }
         return retValue;
     }
+
+    protected String toString(String[] array, String delimiter)
+    {
+        StringBuilder result = new StringBuilder();
+        for (int i=0; i<array.length; i++) {
+            result.append(array[i]);
+            result.append((i != array.length-1) ? delimiter : "");
+        }
+        return result.toString();
+    }
+
 }

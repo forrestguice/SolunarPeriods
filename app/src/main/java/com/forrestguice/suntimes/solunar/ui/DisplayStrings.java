@@ -56,10 +56,12 @@ public class DisplayStrings
         return formatRating(rating, brackets, labels);
     }
 
-    public static String formatRatingExplanation(@NonNull Context context, SolunarRating rating)
+    public static String formatRatingExplanation(@NonNull Context context, SolunarRating rating) {
+        return formatRatingExplanation(context, rating.getReasons());
+    }
+    public static String formatRatingExplanation(@NonNull Context context, String[] reasons)
     {
         StringBuilder retValue = new StringBuilder();
-        String[] reasons = rating.getReasons();
         for (int i=0; i<reasons.length; i++) {
             retValue.append(reasons[i]);
             retValue.append(" ");
