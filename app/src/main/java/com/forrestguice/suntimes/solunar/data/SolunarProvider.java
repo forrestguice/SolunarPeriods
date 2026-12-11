@@ -391,7 +391,7 @@ public class SolunarProvider extends ContentProvider
     private String minorTitle;
     private String titlePattern;
     private String descPattern;
-    private String[] templateStrings = new String[] {majorTitle, minorTitle};  // TODO
+    private String[] templateStrings = new String[] { "Major", "Minor" };
     private String[] overlapDisplay, overlapDisplay1;
     private String[] minorTitles;
     private String[] minorDesc;
@@ -447,6 +447,7 @@ public class SolunarProvider extends ContentProvider
         template_title = ((template_values[0] != null) ? template_values[0] : DEF_TEMPLATE_TITLE);
         template_desc = ((template_values[1] != null) ? template_values[1] : DEF_TEMPLATE_DESCRIPTION);
         template_location = ((template_values[2] != null) ? template_values[2] : DEF_TEMPLATE_LOCATION);
+        templateStrings = new String[] { majorTitle, minorTitle };
     }
 
     public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
