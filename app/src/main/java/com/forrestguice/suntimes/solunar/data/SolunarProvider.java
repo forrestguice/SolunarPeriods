@@ -395,7 +395,7 @@ public class SolunarProvider extends ContentProvider
     }
 
     public Cursor queryCalendarTemplateFlags(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection, @Nullable String[] selectionArgs, @Nullable String sortOrder) {
-        return CalendarHelper.createTemplateFlagsCursor(DEF_TEMPLATE_FLAGS, templateFlags, projection);
+        return CalendarHelper.createTemplateFlagsCursor(DEF_TEMPLATE_FLAGS, templateFlagLabels, projection);
     }
 
     private HashMap<String, String> moonPhaseDisplay = new HashMap<>();
@@ -404,7 +404,7 @@ public class SolunarProvider extends ContentProvider
     private String titlePattern;
     private String descPattern;
     private String[] templateStrings = new String[] { "Major", "Minor" };
-    private String[] templateFlags = new String[] { "Major", "Minor" };
+    private String[] templateFlagLabels = new String[] { "Major", "Minor" };
     private String[] overlapDisplay, overlapDisplay1;
     private String[] minorTitles;
     private String[] minorDesc;
@@ -462,7 +462,7 @@ public class SolunarProvider extends ContentProvider
         template_desc = ((template_values[1] != null) ? template_values[1] : DEF_TEMPLATE_DESCRIPTION);
         template_location = ((template_values[2] != null) ? template_values[2] : DEF_TEMPLATE_LOCATION);
         templateStrings = new String[] { majorTitle, minorTitle };
-        templateFlags = new String[] { majorTitle, minorTitle };
+        templateFlagLabels = new String[] { majorTitle, minorTitle };
     }
 
     public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
@@ -506,10 +506,13 @@ public class SolunarProvider extends ContentProvider
         {
             initResources(context);
             ContentResolver resolver = context.getContentResolver();
-            if (resolver != null) {
+            if (resolver != null)
+            {
                 String[] strings = CalendarHelper.queryCalendarTemplateStrings(context, CALENDAR_NAME);
-                CalendarHelper.addEventValuesToCursor(cursor, readCursor(queryCursor(resolver, new long[] {range[0], range[1]}), strings));
-
+                boolean[] flags = CalendarHelper.queryCalendarTemplateFlags(context, CALENDAR_NAME);
+                CalendarHelper.addEventValuesToCursor(cursor,
+                        readCursor(queryCursor(resolver, new long[] {range[0], range[1]}),
+                                flags, strings));
             } else {
                 Log.e(getClass().getSimpleName(),"Unable to getContentResolver!");
             }
@@ -527,13 +530,17 @@ public class SolunarProvider extends ContentProvider
         return cursor;
     }
 
-    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable String[] templateStrings)
+    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable boolean[] templateFlags, @Nullable String[] templateStrings)
     {
         Context context = getContext();
         if (cursor == null || context == null) {
             return null;
         }
         cursor.moveToFirst();
+
+        if (templateFlags == null) {
+            templateFlags = DEF_TEMPLATE_FLAGS;
+        }
 
         int[] i_riseset = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_SUNRISE), cursor.getColumnIndex(COLUMN_SOLUNAR_SUNSET) };
         int[] i_minor = new int[] { cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONRISE), cursor.getColumnIndex(SolunarProviderContract.COLUMN_SOLUNAR_PERIOD_MOONSET) };
@@ -574,18 +581,22 @@ public class SolunarProvider extends ContentProvider
             {
                 int minor_overlap = cursor.getInt(i_minor_overlap[i]);
 
-                String minorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[i] : minorTitles[i]);
+                String minorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[1] : minorTitles[i]);
                 minorTitles1[i] = String.format(titlePattern, minorTitle, overlapDisplay1[minor_overlap]);
                 minorDisplay[i] = String.format(minorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
 
-                String majorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[i] : majorTitles[i]);
+                String majorTitle = ((templateStrings != null && i < templateStrings.length) ? templateStrings[0] : majorTitles[i]);
                 int major_overlap = cursor.getInt(i_major_overlap[i]);
                 majorTitles1[i] = String.format(titlePattern, majorTitle, overlapDisplay1[major_overlap]);
                 majorDisplay[i] = String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
             }
 
-            addPeriods(eventValues, cursor, i_minor, minorTitles1, minorDisplay, minor_period_length);
-            addPeriods(eventValues, cursor, i_major, majorTitles1, majorDisplay, major_period_length);
+            if (templateFlags[1]) {
+                addPeriods(eventValues, cursor, i_minor, minorTitles1, minorDisplay, minor_period_length);
+            }
+            if (templateFlags[0]) {
+                addPeriods(eventValues, cursor, i_major, majorTitles1, majorDisplay, major_period_length);
+            }
             cursor.moveToNext();
         }
         cursor.close();
