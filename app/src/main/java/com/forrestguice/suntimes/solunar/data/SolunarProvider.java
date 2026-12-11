@@ -411,7 +411,7 @@ public class SolunarProvider extends ContentProvider
     private String minorTitle;
     private String titlePattern;
     private String descPattern;
-    private String[] templateStrings = new String[] { "Major", "Minor" };
+    private String[] templateStrings = new String[] { "Major", "Minor", "Average", "Good", "Better", "Best" };
     private String[] templateFlagLabels = new String[] { "Major", "Minor" };
     private String[] overlapDisplay, overlapDisplay1;
     private String[] minorTitles;
@@ -470,7 +470,7 @@ public class SolunarProvider extends ContentProvider
         template_title = ((template_values[0] != null) ? template_values[0] : DEF_TEMPLATE_TITLE);
         template_desc = ((template_values[1] != null) ? template_values[1] : DEF_TEMPLATE_DESCRIPTION);
         template_location = ((template_values[2] != null) ? template_values[2] : DEF_TEMPLATE_LOCATION);
-        templateStrings = new String[] { majorTitle, minorTitle };
+        templateStrings = new String[] { majorTitle, minorTitle, ratingLabels[0], ratingLabels[1], ratingLabels[2], ratingLabels[3] };
         templateFlagLabels = new String[] { majorTitle, minorTitle };
 
         DEF_CALENDAR_COLOR = ContextCompat.getColor(context, R.color.calendar_color);
@@ -580,11 +580,15 @@ public class SolunarProvider extends ContentProvider
         long minor_period_length = cursor.getLong(i_minor_length);
         long major_period_length = cursor.getLong(i_major_length);
 
+        String[] ratingLabels1 = ((templateStrings != null && templateStrings.length >= 6)
+                ? new String[] { templateStrings[2], templateStrings[3], templateStrings[4], templateStrings[5] }
+                : ratingLabels);
+
         ArrayList<ContentValues> eventValues = new ArrayList<>();
         while (!cursor.isAfterLast())
         {
             double dayRating = cursor.getDouble(i_dayRating);
-            String dayRatingDisplay = DisplayStrings.formatRating(dayRating, ratingBrackets, ratingLabels);
+            String dayRatingDisplay = DisplayStrings.formatRating(dayRating, ratingBrackets, ratingLabels1);
 
             String phase = cursor.getString(i_moonPhase);
             String phaseDisplay = moonPhaseDisplay.get(phase);
