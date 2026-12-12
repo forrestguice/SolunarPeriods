@@ -440,20 +440,21 @@ public class SolunarProvider extends ContentProvider
     private final String[] templatePatterns = new String[]
     {
             TemplatePatterns.pattern_event.getPattern(), null,
+            SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(), null,
             TemplatePatterns.pattern_illum.getPattern(), TemplatePatterns.pattern_phase.getPattern(), null,
             TemplatePatterns.pattern_loc.getPattern(), TemplatePatterns.pattern_lat.getPattern(), TemplatePatterns.pattern_lon.getPattern(), TemplatePatterns.pattern_lel.getPattern(), null,
-            TemplatePatterns.pattern_cal.getPattern(), TemplatePatterns.pattern_summary.getPattern(), TemplatePatterns.pattern_color.getPattern(), TemplatePatterns.pattern_percent.getPattern(), null,
-            SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(),
+            TemplatePatterns.pattern_cal.getPattern(), TemplatePatterns.pattern_summary.getPattern(), TemplatePatterns.pattern_color.getPattern(), TemplatePatterns.pattern_percent.getPattern()
     };
     private String[] templatePatternHelp = new String[]
     {
             "event \t event type (e.g. lunar noon)", null,
-            null, null, null,
-            null, null, null, null, null,
-            null, null, null, null, null,
             "type \t period type (e.g. major)",
             "rating \t daily rating (e.g. average)",
-            "note \t explanation of rating"
+            "note \t explanation of rating",
+            null,
+            null, null, null,
+            null, null, null, null, null,
+            null, null, null, null
     };
     private String[] overlapDisplay, overlapDisplay1;
     private String[] minorTitles;
@@ -526,12 +527,13 @@ public class SolunarProvider extends ContentProvider
         templatePatternHelp = new String[]
         {
                 context.getString(R.string.pattern_help_event), null,
-                null, null, null,
-                null, null, null, null, null,
-                null, null, null, null, null,
                 context.getString(R.string.pattern_help_type),
                 context.getString(R.string.pattern_help_rating),
-                context.getString(R.string.pattern_help_note)
+                context.getString(R.string.pattern_help_note),
+                null,
+                null, null, null,
+                null, null, null, null, null,
+                null, null, null, null
         };
 
         DEF_CALENDAR_COLOR = ContextCompat.getColor(context, R.color.calendar_color);
