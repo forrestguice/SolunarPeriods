@@ -54,6 +54,7 @@ import static com.forrestguice.suntimes.calendar.CalendarEventTemplateContract.C
 import static com.forrestguice.suntimes.calendar.CalendarEventTemplateContract.COLUMN_TEMPLATE_LOCATION;
 import static com.forrestguice.suntimes.calendar.CalendarEventTemplateContract.COLUMN_TEMPLATE_TITLE;
 import static com.forrestguice.suntimes.calendar.CalendarHelper.QUERY_CALENDAR_TEMPLATE_FLAGS;
+import static com.forrestguice.suntimes.calendar.CalendarHelper.QUERY_CALENDAR_TEMPLATE_PATTERNS;
 import static com.forrestguice.suntimes.calendar.CalendarHelper.QUERY_CALENDAR_TEMPLATE_STRINGS;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.AUTHORITY;
 import static com.forrestguice.suntimes.solunar.data.SolunarProviderContract.COLUMN_CALENDAR_NAME;
@@ -108,6 +109,7 @@ public class SolunarProvider extends ContentProvider
     private static final int URIMATCH_CALENDAR_CONTENT_FOR_RANGE = 50;
     private static final int URIMATCH_CALENDAR_TEMPLATE_STRINGS = 60;
     private static final int URIMATCH_CALENDAR_TEMPLATE_FLAGS = 70;
+    private static final int URIMATCH_CALENDAR_TEMPLATE_PATTERNS = 80;
 
     private static final UriMatcher uriMatcher = new UriMatcher(UriMatcher.NO_MATCH);
     static
@@ -119,6 +121,7 @@ public class SolunarProvider extends ContentProvider
         uriMatcher.addURI(AUTHORITY, QUERY_CALENDAR_INFO, URIMATCH_CALENDAR_INFO);
         uriMatcher.addURI(AUTHORITY, QUERY_CALENDAR_TEMPLATE_STRINGS, URIMATCH_CALENDAR_TEMPLATE_STRINGS);
         uriMatcher.addURI(AUTHORITY, QUERY_CALENDAR_TEMPLATE_FLAGS, URIMATCH_CALENDAR_TEMPLATE_FLAGS);
+        uriMatcher.addURI(AUTHORITY, QUERY_CALENDAR_TEMPLATE_PATTERNS, URIMATCH_CALENDAR_TEMPLATE_PATTERNS);
         uriMatcher.addURI(AUTHORITY, QUERY_CALENDAR_CONTENT + "/*", URIMATCH_CALENDAR_CONTENT_FOR_RANGE);
     }
 
@@ -161,6 +164,8 @@ public class SolunarProvider extends ContentProvider
     @Override
     public Cursor query(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection, @Nullable String[] selectionArgs, @Nullable String sortOrder)
     {
+        initResources(getContext());
+
         long[] range;
         Cursor cursor = null;
         int uriMatch = uriMatcher.match(uri);
@@ -179,6 +184,11 @@ public class SolunarProvider extends ContentProvider
             case URIMATCH_CALENDAR_TEMPLATE_FLAGS:
                 Log.i(getClass().getSimpleName(), "URIMATCH_CALENDAR_TEMPLATE_FLAGS");
                 cursor = queryCalendarTemplateFlags(uri, projection, selection, selectionArgs, sortOrder);
+                break;
+
+            case URIMATCH_CALENDAR_TEMPLATE_PATTERNS:
+                Log.i(getClass().getSimpleName(), "URIMATCH_CALENDAR_TEMPLATE_PATTERNS");
+                cursor = queryCalendarTemplatePatterns(uri, projection, selection, selectionArgs, sortOrder);
                 break;
 
             case URIMATCH_CALENDAR_CONTENT_FOR_RANGE:
@@ -411,6 +421,10 @@ public class SolunarProvider extends ContentProvider
         return CalendarHelper.createTemplateFlagsCursor(DEF_TEMPLATE_FLAGS, templateFlagLabels, projection);
     }
 
+    public Cursor queryCalendarTemplatePatterns(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection, @Nullable String[] selectionArgs, @Nullable String sortOrder) {
+        return CalendarHelper.createTemplatePatternsCursor(templatePatterns, templatePatternHelp, projection);
+    }
+
     private HashMap<String, String> moonPhaseDisplay = new HashMap<>();
     private String majorTitle;
     private String minorTitle;
@@ -423,6 +437,24 @@ public class SolunarProvider extends ContentProvider
             "moonrise", "moonset", "lunar noon", "lunar midnight", // 6, 7, 8, 9
     };
     private String[] templateFlagLabels = new String[] { "Major", "Minor" };
+    private final String[] templatePatterns = new String[]
+    {
+            TemplatePatterns.pattern_event.getPattern(), null,
+            TemplatePatterns.pattern_illum.getPattern(), TemplatePatterns.pattern_phase.getPattern(), null,
+            TemplatePatterns.pattern_loc.getPattern(), TemplatePatterns.pattern_lat.getPattern(), TemplatePatterns.pattern_lon.getPattern(), TemplatePatterns.pattern_lel.getPattern(), null,
+            TemplatePatterns.pattern_cal.getPattern(), TemplatePatterns.pattern_summary.getPattern(), TemplatePatterns.pattern_color.getPattern(), TemplatePatterns.pattern_percent.getPattern(), null,
+            SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(),
+    };
+    private String[] templatePatternHelp = new String[]
+    {
+            "event \t event type (e.g. lunar noon)", null,
+            null, null, null,
+            null, null, null, null, null,
+            null, null, null, null, null,
+            "type \t period type (e.g. major)",
+            "rating \t daily rating (e.g. average)",
+            "note \t explanation of rating"
+    };
     private String[] overlapDisplay, overlapDisplay1;
     private String[] minorTitles;
     private String[] minorDesc;
@@ -440,8 +472,13 @@ public class SolunarProvider extends ContentProvider
     public static final boolean[] DEF_TEMPLATE_FLAGS = new boolean[] { true, true };
     private int DEF_CALENDAR_COLOR = Color.DKGRAY;
 
+    private boolean initialized = false;
     private void initResources(Context context)
     {
+        if (initialized) {
+            return;
+        }
+
         SuntimesInfo config = SuntimesInfo.queryInfo(context);
         is24 = config.getOptions(context).time_is24;
         location = config.location;
@@ -486,8 +523,20 @@ public class SolunarProvider extends ContentProvider
                 eventLabels[0], eventLabels[1], eventLabels[2], eventLabels[3],
         };
         templateFlagLabels = new String[] { majorTitle, minorTitle };
+        templatePatternHelp = new String[]
+        {
+                context.getString(R.string.pattern_help_event), null,
+                null, null, null,
+                null, null, null, null, null,
+                null, null, null, null, null,
+                context.getString(R.string.pattern_help_type),
+                context.getString(R.string.pattern_help_rating),
+                context.getString(R.string.pattern_help_note)
+        };
 
         DEF_CALENDAR_COLOR = ContextCompat.getColor(context, R.color.calendar_color);
+
+        initialized = true;
     }
 
     public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
@@ -529,7 +578,6 @@ public class SolunarProvider extends ContentProvider
         Context context = getContext();
         if (context != null)
         {
-            initResources(context);
             ContentResolver resolver = context.getContentResolver();
             if (resolver != null)
             {

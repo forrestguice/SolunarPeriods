@@ -92,6 +92,11 @@
     <string name="note_minor_period_at_sunrise">A minor period is heightened at sunrise.</string>
     <string name="note_minor_period_at_sunset">A minor period is heightened at sunset.</string>
 
+    <string name="pattern_help_event">event title (e.g. lunar noon)</string>
+    <string name="pattern_help_type">solunar period type (e.g. major)</string>
+    <string name="pattern_help_rating">daily rating (e.g. average)</string>
+    <string name="pattern_help_note">explanation of daily rating</string>
+
     <string-array name="help_topics">      <!-- in order of appearance -->
         <item>@string/help_configuration</item>
         <item>@string/help_rating_day</item>
