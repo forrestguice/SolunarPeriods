@@ -133,6 +133,7 @@
     <string name="calendar_event_title_pattern0">%1$s %2$s</string>
     <string name="calendar_event_desc_pattern0">%1$s %2$s</string>
     <string name="calendar_event_desc_pattern1">(%1$s)\n%2$s\n%3$s</string>
+    <string name="calendar_msg_addon_not_found">Suntimes Calendars was not found! Install this addon from F-Droid to enable calendar integration.</string>
 
     <string-array name="solunarevent_overlap">
         <item />
