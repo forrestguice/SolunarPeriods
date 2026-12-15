@@ -29,6 +29,8 @@ import android.preference.PreferenceActivity;
 import androidx.annotation.NonNull;
 
 import com.forrestguice.suntimes.addon.ui.Toast;
+import com.forrestguice.suntimes.solunar.data.SolunarCalculator;
+import com.forrestguice.suntimes.solunar.data.SolunarProvider;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -475,7 +477,7 @@ public class MainActivity extends AppCompatActivity
 
         } else {
             try {
-                AddonHelper.startSuntimesCalendarsActivity(MainActivity.this);
+                AddonHelper.startSuntimesCalendarsActivity(MainActivity.this, SolunarProvider.CALENDAR_NAME);
 
             } catch (ActivityNotFoundException e) {
                 Toast.makeText(MainActivity.this, getString(R.string.calendar_msg_addon_not_found), Toast.LENGTH_SHORT).show();
