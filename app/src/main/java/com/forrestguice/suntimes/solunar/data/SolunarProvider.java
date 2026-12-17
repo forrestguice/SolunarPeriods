@@ -460,7 +460,6 @@ public class SolunarProvider extends ContentProvider
             "stars \t rating stars (full)",
             "s \t rating stars (short)",
             "r \t rating number",
-            "n \t rating (total possible)",
             "h \t ☉ indicates heightened", null,
             null, null, null,
             null, null, null, null, null,
@@ -538,7 +537,6 @@ public class SolunarProvider extends ContentProvider
                 context.getString(R.string.pattern_help_stars),
                 context.getString(R.string.pattern_help_s),
                 context.getString(R.string.pattern_help_r),
-                context.getString(R.string.pattern_help_n),
                 context.getString(R.string.pattern_help_h),
                 null,
                 null, null, null,
@@ -648,7 +646,7 @@ public class SolunarProvider extends ContentProvider
         return cursor;
     }
 
-    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable String[] template, @Nullable boolean[] templateFlags, @Nullable String[] templateStrings)
+    private ArrayList<ContentValues> readCursor(Cursor cursor, @Nullable String[] template0, @Nullable boolean[] templateFlags, @Nullable String[] templateStrings)
     {
         Context context = getContext();
         if (cursor == null || context == null) {
@@ -656,8 +654,14 @@ public class SolunarProvider extends ContentProvider
         }
         cursor.moveToFirst();
 
-        if (template == null) {
-            template = new String[] { DEF_TEMPLATE_TITLE, DEF_TEMPLATE_DESCRIPTION, DEF_TEMPLATE_LOCATION };
+        String[] template = new String[] { DEF_TEMPLATE_TITLE, DEF_TEMPLATE_DESCRIPTION, DEF_TEMPLATE_LOCATION };
+        if (template0 != null && template0.length >= 3)
+        {
+            for (int i=0; i<template.length; i++) {
+                if (template0[i] != null) {
+                    template[i] = template0[i];
+                }
+            }
         }
         if (templateFlags == null) {
             templateFlags = DEF_TEMPLATE_FLAGS;
@@ -757,9 +761,10 @@ public class SolunarProvider extends ContentProvider
                     values.put(SolunarTemplatePatterns.pattern_type.getPattern(), titleDisplay);
                     values.put(TemplatePatterns.pattern_event.getPattern(), eventLabels1[i+2]);   // offset by 2 (minor events)
                     values.put(TemplatePatterns.pattern_em.getPattern(), cursor.getLong(i_major[i]));
+                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), heightend);
 
                     titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
-                    desc[i] = String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
+                    desc[i] = SolunarTemplatePatterns.replaceSubstitutions(template[1], values);  // String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
                 }
                 String locationDisplay = SolunarTemplatePatterns.replaceSubstitutions(template[2], values);
                 addPeriods(eventValues, cursor, i_major, titles, desc, locationDisplay, major_period_length);
