@@ -194,7 +194,7 @@ public class DisplayStrings
 
         int numStars = 4;
         int r = (int) Math.floor(rating * numStars);
-        int n = (fullLength ? numStars : r);
+        int n = (fullLength ? numStars : r + 1);
 
         StringBuilder stars = new StringBuilder();
         for (int i=0; i<n; i++) {
