@@ -30,8 +30,13 @@ public enum SolunarTemplatePatterns
 {
     pattern_type("%type"),        // period type: "Major", "Minor"
     pattern_rating("%rating"),    // rating text; 1:average, 2:good, 3:better, 4:best
-    pattern_stars("%stars"),      // rating number; [1, 4]
-    pattern_note("%note");
+    pattern_note("%note"),
+    pattern_stars("%stars"),      // stars (full); ★★☆☆
+    pattern_s("%s"),              // stars (short); ★★
+    pattern_r("%r"),              // rating number; [1, 4]
+    pattern_n("%n"),              // rating total; 4
+    pattern_h("%h"),              // period heightened? ☉
+    ;
 
     private final String pattern;
 
@@ -54,8 +59,8 @@ public enum SolunarTemplatePatterns
     }
 
     public static String replaceSubstitutions(@Nullable String pattern, ContentValues values) {
-        String pattern0 = TemplatePatterns.replaceSubstitutions(TemplatePatterns.values(), pattern, values);
-        return TemplatePatterns.replaceSubstitutions(SolunarTemplatePatterns.values(), pattern0, values);
+        String pattern0 = TemplatePatterns.replaceSubstitutions(TemplatePatterns.values(), pattern, values);   // default patterns
+        return TemplatePatterns.replaceSubstitutions(SolunarTemplatePatterns.values(), pattern0, values);      // plus solunar patterns
     }
 
 }

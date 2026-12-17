@@ -426,6 +426,7 @@ public class SolunarProvider extends ContentProvider
     }
 
     private HashMap<String, String> moonPhaseDisplay = new HashMap<>();
+    private String heightend = "☉";
     private String majorTitle;
     private String minorTitle;
     private String titlePattern;
@@ -443,7 +444,9 @@ public class SolunarProvider extends ContentProvider
     private final String[] templatePatterns = new String[]
     {
             TemplatePatterns.pattern_event.getPattern(), null,
-            SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(), null,
+            SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(),
+            SolunarTemplatePatterns.pattern_stars.getPattern(), SolunarTemplatePatterns.pattern_s.getPattern(), SolunarTemplatePatterns.pattern_r.getPattern(), SolunarTemplatePatterns.pattern_n.getPattern(),
+            null,
             TemplatePatterns.pattern_illum.getPattern(), TemplatePatterns.pattern_phase.getPattern(), null,
             TemplatePatterns.pattern_loc.getPattern(), TemplatePatterns.pattern_lat.getPattern(), TemplatePatterns.pattern_lon.getPattern(), TemplatePatterns.pattern_lel.getPattern(), null,
             TemplatePatterns.pattern_cal.getPattern(), TemplatePatterns.pattern_summary.getPattern(), TemplatePatterns.pattern_color.getPattern(), TemplatePatterns.pattern_percent.getPattern()
@@ -454,7 +457,11 @@ public class SolunarProvider extends ContentProvider
             "type \t period type (e.g. major)",
             "rating \t daily rating (e.g. average)",
             "note \t explanation of rating",
-            null,
+            "stars \t rating stars (full)",
+            "s \t rating stars (short)",
+            "r \t rating number",
+            "n \t rating (total possible)",
+            "h \t ☉ indicates heightened", null,
             null, null, null,
             null, null, null, null, null,
             null, null, null, null
@@ -470,8 +477,8 @@ public class SolunarProvider extends ContentProvider
     private String[] location = null;
 
     private String template_title = null, template_desc = null, template_location = null;
-    public static final String DEF_TEMPLATE_TITLE = "%type";
-    public static final String DEF_TEMPLATE_DESCRIPTION = "%M (%phase)\n%rating\n";    // TODO
+    public static final String DEF_TEMPLATE_TITLE = "%M %s%h";
+    public static final String DEF_TEMPLATE_DESCRIPTION = "%M (%phase)\n\n%stars%h\n%rating\n\n%note";
     public static final String DEF_TEMPLATE_LOCATION = "%loc";
     public static final boolean[] DEF_TEMPLATE_FLAGS = new boolean[] { true, true };
     private int DEF_CALENDAR_COLOR = Color.DKGRAY;
@@ -489,6 +496,7 @@ public class SolunarProvider extends ContentProvider
 
         moonPhaseDisplay = initMoonPhaseDisplay(context);
 
+        heightend = " " + context.getString(R.string.label_enhanced_period) + " ";
         majorTitle = context.getString(R.string.calendar_event_title_major);
         majorTitles = new String[] {majorTitle, majorTitle};
         minorTitle = context.getString(R.string.calendar_event_title_minor);
@@ -527,6 +535,11 @@ public class SolunarProvider extends ContentProvider
                 context.getString(R.string.pattern_help_type),
                 context.getString(R.string.pattern_help_rating),
                 context.getString(R.string.pattern_help_note),
+                context.getString(R.string.pattern_help_stars),
+                context.getString(R.string.pattern_help_s),
+                context.getString(R.string.pattern_help_r),
+                context.getString(R.string.pattern_help_n),
+                context.getString(R.string.pattern_help_h),
                 null,
                 null, null, null,
                 null, null, null, null, null,
@@ -688,7 +701,10 @@ public class SolunarProvider extends ContentProvider
             double dayRating = cursor.getDouble(i_dayRating);
             String dayRatingDisplay = DisplayStrings.formatRating(dayRating, ratingBrackets, ratingLabels1);
             values.put(SolunarTemplatePatterns.pattern_rating.getPattern(), dayRatingDisplay);
-            values.put(SolunarTemplatePatterns.pattern_stars.getPattern(), dayRating + "");
+            values.put(SolunarTemplatePatterns.pattern_stars.getPattern(), DisplayStrings.formatStars(context, dayRating, true));
+            values.put(SolunarTemplatePatterns.pattern_s.getPattern(), DisplayStrings.formatStars(context, dayRating, false));
+            values.put(SolunarTemplatePatterns.pattern_r.getPattern(), "" + (int)(dayRating * 4));
+            values.put(SolunarTemplatePatterns.pattern_n.getPattern(), "4");
 
             String[] explanation = cursor.getString(i_reasons).split("\\|");
             String explanationDisplay = DisplayStrings.formatRatingExplanation(context, explanation);
@@ -719,9 +735,10 @@ public class SolunarProvider extends ContentProvider
                     values.put(SolunarTemplatePatterns.pattern_type.getPattern(), titleDisplay);
                     values.put(TemplatePatterns.pattern_event.getPattern(), eventLabels1[i]);
                     values.put(TemplatePatterns.pattern_em.getPattern(), cursor.getLong(i_minor[i]));
+                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), heightend);
 
                     titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
-                    desc[i] = String.format(minorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
+                    desc[i] = SolunarTemplatePatterns.replaceSubstitutions(template[1], values);
                 }
                 String locationDisplay = SolunarTemplatePatterns.replaceSubstitutions(template[2], values);
                 addPeriods(eventValues, cursor, i_minor, titles, desc, locationDisplay, minor_period_length);
