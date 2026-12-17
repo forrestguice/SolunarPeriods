@@ -76,6 +76,7 @@
     <string name="help_minor_periods"><![CDATA[<b>Minor</b> periods occur at <em>moonrise</em> and <em>moonset</em> and generally last for an hour.]]></string>
     <string name="help_major_periods"><![CDATA[<b>Major</b> periods occur at <em>lunar noon</em> and <em>lunar midnight</em> and generally last for 2 hours.]]></string>
     <string name="help_rating_period"><![CDATA[<b>&#x2299;</b> A period is heightened when it occurs within 30 minutes of <em>sunrise</em> or <em>sunset</em>.]]></string>
+    <string name="help_calendars"><![CDATA[<h4>Calendars</h4>Solunar Periods can integrate with your calendar app using the <em>Suntimes Calendars</em> addon (available on F-Droid).]]></string>
 
     <string name="note_full_moon_today">A full moon occurs today.</string>
     <string name="note_full_moon_soon">A full moon will occur in the next few days.</string>
@@ -98,6 +99,7 @@
         <item>@string/help_minor_periods</item>
         <item>@string/help_major_periods</item>
         <item>@string/help_rating_period</item>
+        <item>@string/help_calendars</item>
     </string-array>
 
     <string name="label_sunrise">Sunrise</string>
@@ -131,6 +133,7 @@
     <string name="calendar_event_title_pattern0">%1$s %2$s</string>
     <string name="calendar_event_desc_pattern0">%1$s %2$s</string>
     <string name="calendar_event_desc_pattern1">(%1$s)\n%2$s\n%3$s</string>
+    <string name="calendar_msg_addon_not_found">Suntimes Calendars was not found! Install this addon from F-Droid to enable calendar integration.</string>
 
     <string-array name="solunarevent_overlap">
         <item />

@@ -19,6 +19,7 @@
 
 package com.forrestguice.suntimes.solunar;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -28,6 +29,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
 import androidx.annotation.NonNull;
+
+import com.forrestguice.suntimes.addon.ui.Toast;
+import com.forrestguice.suntimes.solunar.data.SolunarCalculator;
+import com.forrestguice.suntimes.solunar.data.SolunarProvider;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -533,8 +538,19 @@ public class MainActivity extends AppCompatActivity
         return bottomSheet.getState() == BottomSheetBehavior.STATE_EXPANDED || bottomSheet.getState() == BottomSheetBehavior.STATE_COLLAPSED;
     }
 
-    protected void showCalendarIntegration() {
-        AddonHelper.startSuntimesSettingsActivity_calendarIntegration(MainActivity.this, ((suntimesInfo != null && suntimesInfo.appCode != null) ? suntimesInfo.appCode : -1));
+    protected void showCalendarIntegration()
+    {
+        if (AddonHelper.supportForSettingsActivity(suntimesInfo)) {
+            AddonHelper.startSuntimesSettingsActivity_calendarIntegration(MainActivity.this, ((suntimesInfo != null && suntimesInfo.appCode != null) ? suntimesInfo.appCode : -1));
+
+        } else {
+            try {
+                AddonHelper.startSuntimesCalendarsActivity(MainActivity.this, SolunarProvider.CALENDAR_NAME);
+
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(MainActivity.this, getString(R.string.calendar_msg_addon_not_found), Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     protected void showSettings()
