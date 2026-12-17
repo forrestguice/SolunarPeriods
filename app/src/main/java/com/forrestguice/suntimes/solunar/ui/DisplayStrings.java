@@ -187,6 +187,22 @@ public class DisplayStrings
         } else return new double[] { 0.25d, 4 };
     }
 
+    public static String formatStars(Context context, double rating, boolean fullLength)
+    {
+        String starFilled = context.getString(R.string.star_filled);
+        String starOutline = context.getString(R.string.star_outlined);
+
+        int numStars = 4;
+        int r = (int) Math.floor(rating * numStars);
+        int n = (fullLength ? numStars : r);
+
+        StringBuilder stars = new StringBuilder();
+        for (int i=0; i<n; i++) {
+            stars.append((i > r) ? starOutline : starFilled);
+        }
+        return stars.toString();
+    }
+
     public static String formatType(Context context, int periodType) {
         if (periodType == SolunarPeriod.TYPE_MAJOR) {
             return context.getString(R.string.label_major_period);

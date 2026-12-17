@@ -107,6 +107,9 @@
         <item>@string/help_calendars</item>
     </string-array>
 
+    <string name="star_outlined">☆</string>
+    <string name="star_filled">★</string>
+
     <string name="label_sunrise">Sunrise</string>
     <string name="label_sunset">Sunset</string>
     <string name="label_moonrise">moonrise</string>
