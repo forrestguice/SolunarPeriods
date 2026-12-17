@@ -431,10 +431,13 @@ public class SolunarProvider extends ContentProvider
     private String titlePattern;
     private String descPattern;
     private String[] eventLabels = new String[] { "moonrise", "moonset", "lunar noon", "lunar midnight" };
-    private String[] templateStrings = new String[] {
-            "Major", "Minor",                                      // 0, 1
-            "Average", "Good", "Better", "Best",                   // 2, 3, 4, 5
-            "moonrise", "moonset", "lunar noon", "lunar midnight", // 6, 7, 8, 9
+    private String[] templateStrings = new String[]
+    {
+            "Major", "Minor",                                                  // 0, 1
+            "Average", "Good", "Better", "Best",                               // 2, 3, 4, 5
+            "moonrise", "moonset", "lunar noon", "lunar midnight",             // 6, 7, 8, 9
+            "New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous",  // 10, 11, 12, 13
+            "Full Moon", "Waning Gibbous", "Third Quarter", "Waning Crescent"  // 14, 15, 16, 17
     };
     private String[] templateFlagLabels = new String[] { "Major", "Minor" };
     private final String[] templatePatterns = new String[]
@@ -484,15 +487,7 @@ public class SolunarProvider extends ContentProvider
         is24 = config.getOptions(context).time_is24;
         location = config.location;
 
-        moonPhaseDisplay = new HashMap<>();
-        moonPhaseDisplay.put("NEW", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_new));
-        moonPhaseDisplay.put("WAXING_CRESCENT", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waxingcrescent));
-        moonPhaseDisplay.put("FIRST_QUARTER", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_firstquarter));
-        moonPhaseDisplay.put("WAXING_GIBBOUS", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waxinggibbous));
-        moonPhaseDisplay.put("FULL", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_full));
-        moonPhaseDisplay.put("WANING_GIBBOUS", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waninggibbous));
-        moonPhaseDisplay.put("THIRD_QUARTER", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_thirdquarter));
-        moonPhaseDisplay.put("WANING_CRESCENT", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waningcrescent));
+        moonPhaseDisplay = initMoonPhaseDisplay(context);
 
         majorTitle = context.getString(R.string.calendar_event_title_major);
         majorTitles = new String[] {majorTitle, majorTitle};
@@ -522,6 +517,8 @@ public class SolunarProvider extends ContentProvider
         templateStrings = new String[] { majorTitle, minorTitle,
                 ratingLabels[0], ratingLabels[1], ratingLabels[2], ratingLabels[3],
                 eventLabels[0], eventLabels[1], eventLabels[2], eventLabels[3],
+                moonPhaseDisplay.get("NEW"), moonPhaseDisplay.get("WAXING_CRESCENT"), moonPhaseDisplay.get("FIRST_QUARTER"), moonPhaseDisplay.get("WAXING_GIBBOUS"),
+                moonPhaseDisplay.get("FULL"), moonPhaseDisplay.get("WANING_GIBBOUS"), moonPhaseDisplay.get("THIRD_QUARTER"), moonPhaseDisplay.get("WANING_CRESCENT")
         };
         templateFlagLabels = new String[] { majorTitle, minorTitle };
         templatePatternHelp = new String[]
@@ -539,6 +536,37 @@ public class SolunarProvider extends ContentProvider
         DEF_CALENDAR_COLOR = ContextCompat.getColor(context, R.color.calendar_color);
 
         initialized = true;
+    }
+
+    protected HashMap<String, String> getMoonPhaseDisplay(@Nullable String[] strings)
+    {
+        HashMap<String, String> map = new HashMap<>(moonPhaseDisplay);
+        if (hasIndex(strings, 17))
+        {
+            map.put("NEW", strings[10]);
+            map.put("WAXING_CRESCENT", strings[11]);
+            map.put("FIRST_QUARTER", strings[12]);
+            map.put("WAXING_GIBBOUS", strings[13]);
+            map.put("FULL", strings[14]);
+            map.put("WANING_GIBBOUS", strings[15]);
+            map.put("THIRD_QUARTER", strings[16]);
+            map.put("WANING_CRESCENT", strings[17]);
+        }
+        return map;
+    }
+
+    protected HashMap<String, String> initMoonPhaseDisplay(Context context)
+    {
+        HashMap<String, String> map = new HashMap<>();
+        map.put("NEW", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_new));
+        map.put("WAXING_CRESCENT", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waxingcrescent));
+        map.put("FIRST_QUARTER", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_firstquarter));
+        map.put("WAXING_GIBBOUS", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waxinggibbous));
+        map.put("FULL", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_full));
+        map.put("WANING_GIBBOUS", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waninggibbous));
+        map.put("THIRD_QUARTER", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_thirdquarter));
+        map.put("WANING_CRESCENT", context.getString(com.forrestguice.suntimes.addon.R.string.timeMode_moon_waningcrescent));
+        return map;
     }
 
     public static String[] queryCalendarTemplate(@com.forrestguice.suntimes.annotation.NonNull Context context, @com.forrestguice.suntimes.annotation.NonNull String calendarName)
@@ -652,6 +680,8 @@ public class SolunarProvider extends ContentProvider
                 ? new String[] {templateStrings[6], templateStrings[7], templateStrings[8], templateStrings[9] }
                 : eventLabels);
 
+        HashMap<String,String> moonPhaseString = getMoonPhaseDisplay(templateStrings);
+
         ArrayList<ContentValues> eventValues = new ArrayList<>();
         while (!cursor.isAfterLast())
         {
@@ -665,7 +695,7 @@ public class SolunarProvider extends ContentProvider
             values.put(SolunarTemplatePatterns.pattern_note.getPattern(), explanationDisplay);
 
             String phase = cursor.getString(i_moonPhase);
-            String phaseDisplay = moonPhaseDisplay.get(phase);
+            String phaseDisplay = moonPhaseString.get(phase);
             values.put(TemplatePatterns.pattern_phase.getPattern(), phaseDisplay);
 
             double illumination = cursor.getDouble(i_moonIllum);
