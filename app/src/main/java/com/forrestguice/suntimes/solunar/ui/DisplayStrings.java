@@ -193,7 +193,7 @@ public class DisplayStrings
         String starOutline = context.getString(R.string.star_outlined);
 
         int numStars = 4;
-        int r = (int) Math.floor(rating * numStars);
+        int r = (int) Math.floor(rating * numStars) - 1;
         int n = (fullLength ? numStars : r + 1);
 
         StringBuilder stars = new StringBuilder();
