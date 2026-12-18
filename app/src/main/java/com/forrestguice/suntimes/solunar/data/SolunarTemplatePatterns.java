@@ -35,7 +35,8 @@ public enum SolunarTemplatePatterns
     pattern_s("%s"),              // stars (short); ★★
     pattern_r("%r"),              // rating number; [1, 4]
     pattern_n("%n"),              // rating total; 4
-    pattern_h("%h"),              // period heightened? ☉
+    pattern_h("%h"),              // period heightened symbol; e.g. "☉" when heightened
+    pattern_H("%H"),              // period heightened note; e.g. "☉ sunrise at 7:30 AM"
     ;
 
     private final String pattern;

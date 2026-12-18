@@ -445,7 +445,8 @@ public class SolunarProvider extends ContentProvider
     {
             TemplatePatterns.pattern_event.getPattern(), null,
             SolunarTemplatePatterns.pattern_type.getPattern(), SolunarTemplatePatterns.pattern_rating.getPattern(), SolunarTemplatePatterns.pattern_note.getPattern(),
-            SolunarTemplatePatterns.pattern_stars.getPattern(), SolunarTemplatePatterns.pattern_s.getPattern(), SolunarTemplatePatterns.pattern_r.getPattern(), SolunarTemplatePatterns.pattern_n.getPattern(),
+            SolunarTemplatePatterns.pattern_stars.getPattern(), SolunarTemplatePatterns.pattern_s.getPattern(), SolunarTemplatePatterns.pattern_r.getPattern(),
+            SolunarTemplatePatterns.pattern_h.getPattern(), SolunarTemplatePatterns.pattern_H.getPattern(),
             null,
             TemplatePatterns.pattern_illum.getPattern(), TemplatePatterns.pattern_phase.getPattern(), null,
             TemplatePatterns.pattern_loc.getPattern(), TemplatePatterns.pattern_lat.getPattern(), TemplatePatterns.pattern_lon.getPattern(), TemplatePatterns.pattern_lel.getPattern(), null,
@@ -460,7 +461,9 @@ public class SolunarProvider extends ContentProvider
             "stars \t rating stars (full)",
             "s \t rating stars (short)",
             "r \t rating number",
-            "h \t ☉ indicates heightened", null,
+            "h \t ☉ indicates heightened",
+            "H \t ☉ at time",
+            null,
             null, null, null,
             null, null, null, null, null,
             null, null, null, null
@@ -477,7 +480,7 @@ public class SolunarProvider extends ContentProvider
 
     private String template_title = null, template_desc = null, template_location = null;
     public static final String DEF_TEMPLATE_TITLE = "%M %s%h";
-    public static final String DEF_TEMPLATE_DESCRIPTION = "%M (%phase)\n\n%stars%h\n%rating\n\n%note";
+    public static final String DEF_TEMPLATE_DESCRIPTION = "%M (%phase)\n\n%stars%h\n%rating\n\n%note\n%H";
     public static final String DEF_TEMPLATE_LOCATION = "%loc";
     public static final boolean[] DEF_TEMPLATE_FLAGS = new boolean[] { true, true };
     private int DEF_CALENDAR_COLOR = Color.DKGRAY;
@@ -538,6 +541,7 @@ public class SolunarProvider extends ContentProvider
                 context.getString(R.string.pattern_help_s),
                 context.getString(R.string.pattern_help_r),
                 context.getString(R.string.pattern_help_h),
+                context.getString(R.string.pattern_help_H),
                 null,
                 null, null, null,
                 null, null, null, null, null,
@@ -739,7 +743,8 @@ public class SolunarProvider extends ContentProvider
                     values.put(SolunarTemplatePatterns.pattern_type.getPattern(), titleDisplay);
                     values.put(TemplatePatterns.pattern_event.getPattern(), eventLabels1[i]);
                     values.put(TemplatePatterns.pattern_em.getPattern(), cursor.getLong(i_minor[i]));
-                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), heightend);
+                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), overlapDisplay1[minor_overlap]);
+                    values.put(SolunarTemplatePatterns.pattern_H.getPattern(), String.format(overlapDisplay[minor_overlap], riseset[minor_overlap]));
 
                     titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
                     desc[i] = SolunarTemplatePatterns.replaceSubstitutions(template[1], values);
@@ -761,7 +766,8 @@ public class SolunarProvider extends ContentProvider
                     values.put(SolunarTemplatePatterns.pattern_type.getPattern(), titleDisplay);
                     values.put(TemplatePatterns.pattern_event.getPattern(), eventLabels1[i+2]);   // offset by 2 (minor events)
                     values.put(TemplatePatterns.pattern_em.getPattern(), cursor.getLong(i_major[i]));
-                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), heightend);
+                    values.put(SolunarTemplatePatterns.pattern_h.getPattern(), overlapDisplay1[major_overlap]);
+                    values.put(SolunarTemplatePatterns.pattern_H.getPattern(), String.format(overlapDisplay[major_overlap], riseset[major_overlap]));
 
                     titles[i] = SolunarTemplatePatterns.replaceSubstitutions(template[0], values);
                     desc[i] = SolunarTemplatePatterns.replaceSubstitutions(template[1], values);  // String.format(majorDesc[i], phaseDisplay, dayRatingDisplay, String.format(overlapDisplay[major_overlap], riseset[major_overlap]));

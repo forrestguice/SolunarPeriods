@@ -101,7 +101,8 @@
     <string name="pattern_help_s">daily rating stars (e.g. ★★)</string>
     <string name="pattern_help_r">daily rating number (e.g. 2)</string>
     <string name="pattern_help_n">best rating possible (e.g. 4)</string>
-    <string name="pattern_help_h">☉ indicates period is heightened</string>
+    <string name="pattern_help_h">☉ period is heightened</string>
+    <string name="pattern_help_H">heightened ☉ note</string>
 
     <string-array name="help_topics">      <!-- in order of appearance -->
         <item>@string/help_configuration</item>
