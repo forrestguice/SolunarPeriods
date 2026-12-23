@@ -25,8 +25,8 @@ public interface SolunarProviderContract
 {
     String AUTHORITY = "solunarperiods.calculator.provider";
     String READ_PERMISSION = "suntimes.permission.READ_CALCULATOR";
-    String VERSION_NAME = "v0.0.0";
-    int VERSION_CODE = 0;
+    String VERSION_NAME = "v0.0.1";
+    int VERSION_CODE = 1;
 
     /**
      * CALENDAR
