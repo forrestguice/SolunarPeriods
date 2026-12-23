@@ -61,6 +61,7 @@
 
     <queries>
         <package android:name="${suntimesApplicationId}" />    <!-- package visibility api 30+ -->
+        <package android:name="com.forrestguice.suntimescalendars" />
     </queries>
 
 </manifest>
