@@ -1,5 +1,14 @@
 ~
 
+### v0.2.3 (2026-12-23)
+* adds support for "edge-to-edge" (Android 10+).
+* adds translation to Italian (it) (contributed by McCio) (#11).
+* enhances the addon calendar; adds strings, substitutions, and other format related improvements (requires `SuntimesCalendars v0.7.1`).
+* fixes bug where "addon calendar fails to apply user-defined 'event template', 'event flags', and 'event strings'.
+* updates build; targetSdkVersion 34 -> 35 (Android 15); Gradle 8.7 -> 8.11.1; AGP 8.5.2 -> 8.9.2.
+* the source code is now mirrored to Codeberg (https://codeberg.org/forrestguice/SolunarPeriods).
+* this release rotates the apk signing key.
+
 ### v0.2.2 (2026-06-18)
 * adds support for "Material You" (needs Suntimes v0.17.0+).
 * adds support for "show coordinates" option (needs Suntimes v0.17.0+).
