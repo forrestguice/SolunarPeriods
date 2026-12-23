@@ -19,44 +19,30 @@
 -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent" android:layout_height="match_parent"
+    android:id="@+id/layout_root"
     tools:context=".MainActivity">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:id="@+id/layout_toolbar"  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:layout_gravity="top|start" android:background="?attr/topBarBackground"
+        android:elevation="10dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
             android:theme="?attr/toolbarTheme"
             app:titleTextAppearance="@style/ToolbarTitleTextAppearance"
             app:subtitleTextAppearance="@style/ToolbarSubtitleTextAppearance"
             app:popupTheme="?attr/actionBarPopupTheme"
             app:title="@string/app_name" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/cardView"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <LinearLayout android:id="@+id/layout_bottomBar" android:background="?attr/colorPrimary"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:gravity="end" android:elevation="5dp">
-
-            <View android:background="?attr/colorControlHighlight"
-                android:layout_width="match_parent" android:layout_height="1dp" />
-
-            <TextView android:id="@+id/text_timezone" android:textSize="?attr/text_size_small"
-                android:textStyle="bold" android:textColor="@color/textbutton_date"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp" android:layout_marginRight="10dp"
-                android:layout_marginTop="6dp" android:layout_marginBottom="8dp"
-                tools:text="US/Pacific" />
-
-        </LinearLayout>
-
     </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/cardView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_weight="1" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab"
         android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="16dp"
@@ -65,13 +51,30 @@
         android:contentDescription="@string/action_today" />
 
     <androidx.appcompat.widget.LinearLayoutCompat android:id="@+id/app_bottomsheet"
+        android:background="?attr/colorBottomSheet"
         android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-        app:layout_insetEdge="bottom" app:behavior_hideable="true" app:behavior_peekHeight="0dp"
+        app:layout_insetEdge="bottom" app:behavior_hideable="true" app:behavior_peekHeight="0dp" android:elevation="10dp"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
 
         <!--<fragment android:name="com.forrestguice.suntimes.solunar.ui.SolunarDaySheet"
             android:id="@+id/bottomSheetFragment" android:layout_width="match_parent" android:layout_height="wrap_content" />-->
 
     </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <LinearLayout android:id="@+id/layout_bottomBar" style="@style/BottomBar"
+        android:orientation="vertical" android:gravity="end" android:elevation="5dp">
+
+        <View android:background="?attr/colorControlHighlight"
+            android:layout_width="match_parent" android:layout_height="1dp" />
+
+        <TextView android:id="@+id/text_timezone" android:textSize="?attr/text_size_small"
+            android:textStyle="bold" android:textColor="@color/textbutton_date"
+            android:background="?attr/selectableItemBackground"
+            android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:paddingLeft="10dp" android:paddingRight="10dp"
+            tools:text="US/Pacific" />
+
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
