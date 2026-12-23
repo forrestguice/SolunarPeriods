@@ -101,7 +101,7 @@ dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     //noinspection GradleDependency
     implementation 'androidx.vectordrawable:vectordrawable:1.1.0'             // 1.2.0 requires Java 17, minapi 19+
-    implementation project(path: ":SuntimesAddon")  //implementation 'com.github.forrestguice:SuntimesAddon:v0.5.1'
+    implementation project(path: ":SuntimesAddon")  //implementation 'com.github.forrestguice:SuntimesAddon:v0.5.2'
 
     testImplementation 'junit:junit:4.13.2'
     //noinspection GradleDependency
