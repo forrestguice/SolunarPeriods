@@ -93,6 +93,17 @@
     <string name="note_minor_period_at_sunrise">A minor period is heightened at sunrise.</string>
     <string name="note_minor_period_at_sunset">A minor period is heightened at sunset.</string>
 
+    <string name="pattern_help_event">event title (e.g. lunar noon)</string>
+    <string name="pattern_help_type">solunar period type (e.g. major)</string>
+    <string name="pattern_help_rating">daily rating (e.g. average)</string>
+    <string name="pattern_help_note">explanation of daily rating</string>
+    <string name="pattern_help_stars">daily rating stars (e.g.★★☆☆)</string>
+    <string name="pattern_help_s">daily rating stars (e.g. ★★)</string>
+    <string name="pattern_help_r">daily rating number (e.g. 2)</string>
+    <string name="pattern_help_n">best rating possible (e.g. 4)</string>
+    <string name="pattern_help_h">☉ period is heightened</string>
+    <string name="pattern_help_H">heightened ☉ note</string>
+
     <string-array name="help_topics">      <!-- in order of appearance -->
         <item>@string/help_configuration</item>
         <item>@string/help_rating_day</item>
@@ -102,6 +113,9 @@
         <item>@string/help_calendars</item>
     </string-array>
 
+    <string name="star_outlined">☆</string>
+    <string name="star_filled">★</string>
+
     <string name="label_sunrise">Sunrise</string>
     <string name="label_sunset">Sunset</string>
     <string name="label_moonrise">moonrise</string>
@@ -110,7 +124,7 @@
     <string name="label_moonnight">lunar midnight</string>
     <string name="label_major_period">Major</string>
     <string name="label_minor_period">Minor</string>
-    <string name="label_enhanced_period">&#x2299;</string>
+    <string name="label_enhanced_period">☉</string>
     <string name="period_separator">-</string>
 
     <string-array name="ratings_labels">      <!-- one-to-one with ratings_brackets -->

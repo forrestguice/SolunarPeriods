@@ -56,10 +56,12 @@ public class DisplayStrings
         return formatRating(rating, brackets, labels);
     }
 
-    public static String formatRatingExplanation(@NonNull Context context, SolunarRating rating)
+    public static String formatRatingExplanation(@NonNull Context context, SolunarRating rating) {
+        return formatRatingExplanation(context, rating.getReasons());
+    }
+    public static String formatRatingExplanation(@NonNull Context context, String[] reasons)
     {
         StringBuilder retValue = new StringBuilder();
-        String[] reasons = rating.getReasons();
         for (int i=0; i<reasons.length; i++) {
             retValue.append(reasons[i]);
             retValue.append(" ");
@@ -183,6 +185,22 @@ public class DisplayStrings
             return new double[] { (int)Math.ceil(numStars), 4d };
 
         } else return new double[] { 0.25d, 4 };
+    }
+
+    public static String formatStars(Context context, double rating, boolean fullLength)
+    {
+        String starFilled = context.getString(R.string.star_filled);
+        String starOutline = context.getString(R.string.star_outlined);
+
+        int numStars = 4;
+        int r = (int) Math.floor(rating * numStars) - 1;
+        int n = (fullLength ? numStars : r + 1);
+
+        StringBuilder stars = new StringBuilder();
+        for (int i=0; i<n; i++) {
+            stars.append((i > r) ? starOutline : starFilled);
+        }
+        return stars.toString();
     }
 
     public static String formatType(Context context, int periodType) {

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <color name="calendar_color">@color/grey_600</color>
+
+
     <!-- system theme -->
     <color name="colorPrimary">@color/colorPrimary_light</color>
     <color name="colorPrimaryDark">@color/colorPrimaryDark_light</color>
