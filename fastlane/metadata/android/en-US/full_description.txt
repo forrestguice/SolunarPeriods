@@ -3,4 +3,5 @@ A hunting and fishing add-on for Suntimes that displays the solunar periods for 
 This is an add-on for Suntimes. It depends on <a href="https://f-droid.org/en/packages/com.forrestguice.suntimeswidget/">Suntimes v0.12.6</a> or later.
 
 The following permissions are required:
-* <small><u>suntimes.permission.READ_CALCULATOR</u></small> is used to read data from the Suntimes provider.
+
+* <u>suntimes.permission.READ_CALCULATOR</u> is used to read data from the Suntimes provider.
