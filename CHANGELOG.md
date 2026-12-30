@@ -1,6 +1,6 @@
 ~
 
-### v0.2.3 (2026-12-23)
+### v0.2.3 (2026-12-30)
 * adds support for "edge-to-edge" (Android 10+).
 * adds translation to Italian (it) (contributed by McCio) (#11).
 * enhances the addon calendar; adds strings, substitutions, and other format related improvements (requires `SuntimesCalendars v0.7.1`).
