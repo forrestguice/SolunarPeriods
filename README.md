@@ -7,6 +7,7 @@ A hunting and fishing add-on for Suntimes. This app displays the solunar periods
 * [Bug Reports](#bug-reports)
 * [Privacy and Permissions](#privacy-and-permissions)
 * [Legal Stuff](#legal-stuff)
+* [Project Contributions](#project-contributions)
 
 Solunar theory is a hypothesis that patterns of animal movement are influenced by the relative position of the sun and moon. The theory predicts peak activity on the approach of each new and full moon, with daily major periods of activity at lunar noon and lunar midnight, and intermediate minor periods at moonrise and moonset. These "solunar periods" are heightened whenever they coincide with sunrise or sunset.
 
@@ -51,3 +52,7 @@ along with SolunarPeriods.  If not, see <http://www.gnu.org/licenses/>.
 
 Icons from:
 * "Google Material Icons" [Apache License 2.0] (https://material.io/icons/)
+
+## Project Contributions
+
+Italian translation by McCio.

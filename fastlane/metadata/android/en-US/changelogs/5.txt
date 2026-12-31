@@ -1,0 +1,4 @@
+- adds "edge-to-edge" display.
+- adds translation to Italian.
+- improves integration with SuntimesCalendars; fixes broken event template, flags, and strings (requires `SuntimesCalendars v0.7.1`).
+- updates targetSdk to Android 15.
